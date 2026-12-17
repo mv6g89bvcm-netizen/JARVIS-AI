@@ -362,8 +362,9 @@ header {
   <div class="panel">
     <div class="panel-title">WEATHER MONITOR</div>
     <div class="page-content">
-      WEATHER CONNECTION : OFFLINE<br>
-      <span class="muted">現在、外部の天気サービスには接続していません。</span>
+      WEATHER CONNECTION :
+      <span id="weatherPageStatus">CONNECTING</span><br>
+      <span class="muted">大阪の最新天気情報を取得しています。</span>
     </div>
   </div>
 </section>
@@ -540,6 +541,7 @@ async function loadWeather() {
   const details = document.getElementById("weatherDetails");
   const updated = document.getElementById("weatherUpdated");
 const systemStatus = document.getElementById("weatherSystemStatus");
+const pageStatus = document.getElementById("weatherPageStatus");
   try {
     status.textContent = "CONNECTING...";
 
@@ -571,10 +573,12 @@ const systemStatus = document.getElementById("weatherSystemStatus");
         minute: "2-digit"
       });
 systemStatus.textContent = "ONLINE";
+pageStatus.textContent = "ONLINE";
   } catch (error) {
     status.textContent = "CONNECTION ERROR";
     updated.textContent = "WEATHER DATA UNAVAILABLE";
     systemStatus.textContent = "OFFLINE";
+    pageStatus.textContent = "OFFLINE";
   }
 }
 
