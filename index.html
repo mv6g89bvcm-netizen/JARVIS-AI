@@ -84,6 +84,35 @@ header {
 .muted { color:var(--muted); font-size:10px; line-height:1.7; }
 .weather-icon { font-size:27px; color:var(--cyan); margin-bottom:7px; }
 .weather-status { font-size:11px; color:#a8d5ed; }
+.weather-location {
+  font-size:9px;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+.weather-temperature {
+  font-size:32px;
+  color:var(--cyan);
+  text-shadow:0 0 12px rgba(50,200,255,.4);
+  margin:5px 0;
+}
+.weather-details {
+  font-size:10px;
+  color:#a8d5ed;
+  line-height:2;
+}
+.weather-updated {
+  font-size:8px;
+  color:var(--muted);
+  margin-top:9px;
+}
+.forecast-item {
+  display:flex;
+  justify-content:space-between;
+  padding:10px 0;
+  border-bottom:1px solid rgba(70,160,220,.13);
+  font-size:11px;
+  gap:8px;
+}
 .status-row {
   display:flex; justify-content:space-between; font-size:10px;
   padding:8px 0; border-bottom:1px solid rgba(70,160,220,.13); gap:5px;
@@ -240,14 +269,22 @@ header {
         </div>
       </div>
 
-      <div class="panel">
-        <div class="panel-title">WEATHER</div>
-        <div class="weather-icon">◈</div>
-        <div class="weather-status">NOT CONNECTED</div>
-        <p class="muted">天気情報はまだ接続されていません。</p>
-      </div>
-    </div>
-
+     <div class="panel">
+  <div class="panel-title">WEATHER</div>
+  <div class="weather-location">OSAKA, JAPAN</div>
+  <div id="weatherIcon" class="weather-icon">◈</div>
+  <div id="weatherStatus" class="weather-status">LOADING...</div>
+  <div id="weatherTemp" class="weather-temperature">--°C</div>
+  <div id="weatherDetails" class="weather-details">
+    最高気温 --°C<br>
+    最低気温 --°C<br>
+    降水確率 --%
+  </div>
+  <div id="weatherUpdated" class="weather-updated">
+    WEATHER DATA WAITING
+  </div>
+</div>
+</div>
     <div class="reactor-column">
       <div class="reactor-wrap">
         <div class="reactor">
@@ -457,6 +494,91 @@ input.addEventListener("keydown",event => {
 document.getElementById("voiceButton").addEventListener("click",() => {
   addMessage("J.A.R.V.I.S. : 音声機能はまだ接続されていません。","system");
 });
+// ========================================
+// J.A.R.V.I.S. WEATHER SYSTEM
+// OSAKA, JAPAN
+// ========================================
+
+const WEATHER_API =
+  "https://api.open-meteo.com/v1/forecast?latitude=34.6937&longitude=135.5023&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=1";
+
+function getWeatherDescription(code) {
+  const weather = {
+    0: ["CLEAR SKY", "☀"],
+    1: ["MAINLY CLEAR", "🌤"],
+    2: ["PARTLY CLOUDY", "⛅"],
+    3: ["CLOUDY", "☁"],
+    45: ["FOG", "🌫"],
+    48: ["FOG", "🌫"],
+    51: ["LIGHT DRIZZLE", "🌦"],
+    53: ["DRIZZLE", "🌦"],
+    55: ["HEAVY DRIZZLE", "🌧"],
+    61: ["LIGHT RAIN", "🌧"],
+    63: ["RAIN", "🌧"],
+    65: ["HEAVY RAIN", "🌧"],
+    71: ["LIGHT SNOW", "❄"],
+    73: ["SNOW", "❄"],
+    75: ["HEAVY SNOW", "❄"],
+    80: ["RAIN SHOWERS", "🌦"],
+    81: ["RAIN SHOWERS", "🌧"],
+    82: ["HEAVY SHOWERS", "🌧"],
+    95: ["THUNDERSTORM", "⛈"],
+    96: ["THUNDERSTORM", "⛈"],
+    99: ["THUNDERSTORM", "⛈"]
+  };
+
+  return weather[code] || ["UNKNOWN", "◈"];
+}
+
+async function loadWeather() {
+  const status = document.getElementById("weatherStatus");
+  const temp = document.getElementById("weatherTemp");
+  const icon = document.getElementById("weatherIcon");
+  const details = document.getElementById("weatherDetails");
+  const updated = document.getElementById("weatherUpdated");
+
+  try {
+    status.textContent = "CONNECTING...";
+
+    const response = await fetch(WEATHER_API);
+
+    if (!response.ok) {
+      throw new Error("Weather API error");
+    }
+
+    const data = await response.json();
+
+    const currentTemp = Math.round(data.current.temperature_2m);
+    const code = data.current.weather_code;
+    const description = getWeatherDescription(code);
+
+    icon.textContent = description[1];
+    status.textContent = description[0];
+    temp.textContent = currentTemp + "°C";
+
+    details.innerHTML =
+      "最高気温 " + Math.round(data.daily.temperature_2m_max[0]) + "°C<br>" +
+      "最低気温 " + Math.round(data.daily.temperature_2m_min[0]) + "°C<br>" +
+      "降水確率 " + data.daily.precipitation_probability_max[0] + "%";
+
+    updated.textContent =
+      "LAST UPDATE : " +
+      new Date().toLocaleTimeString("ja-JP", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+  } catch (error) {
+    status.textContent = "CONNECTION ERROR";
+    updated.textContent = "WEATHER DATA UNAVAILABLE";
+  }
+}
+
+// Initial weather loading
+loadWeather();
+
+// Automatic update every 30 minutes
+setInterval(loadWeather, 30 * 60 * 1000);
 </script>
 </body>
 </html>
