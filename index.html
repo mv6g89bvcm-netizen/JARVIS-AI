@@ -6,255 +6,456 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#030b18">
 <title>J.A.R.V.I.S. | Advanced Interface</title>
+
 <style>
-:root{--bg:#030914;--blue:#159dff;--cyan:#5ceaff;--line:rgba(65,190,255,.28);--text:#d8f5ff;--muted:#6d9bb8}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;min-height:100dvh;padding:max(15px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 38%,#092747 0%,transparent 42%),linear-gradient(145deg,#020711,#06172a 55%,#020711);color:var(--text);font-family:Arial,"Hiragino Kaku Gothic ProN",sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(65,180,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(65,180,255,.12) 1px,transparent 1px);background-size:32px 32px}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0px,transparent 3px,rgba(70,190,255,.025) 4px)}
-button,input{font:inherit}button{cursor:pointer}
-.app{position:relative;z-index:1;width:100%;max-width:1100px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 2px 15px}
-.brand{font-size:23px;letter-spacing:4px;font-weight:300;color:var(--cyan);text-shadow:0 0 15px rgba(50,200,255,.7)}
-.brand small{display:block;margin-top:5px;font-size:8px;letter-spacing:3px;color:var(--muted)}
-.online{font-size:9px;letter-spacing:2px;color:#62f5d0}
-.online:before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#62f5d0;box-shadow:0 0 10px #62f5d0}
-.top-info{display:flex;justify-content:space-between;align-items:center;padding:13px 3px;color:var(--muted);font-size:10px;letter-spacing:1px}
-#clock{font-size:23px;color:var(--cyan);letter-spacing:2px}
-.dashboard{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:12px;align-items:start}
-.panel{background:linear-gradient(145deg,rgba(9,35,60,.85),rgba(3,14,29,.82));border:1px solid var(--line);border-radius:5px;padding:13px;box-shadow:inset 0 0 20px rgba(20,130,220,.045);position:relative;overflow:hidden}
-.panel:before{content:"";position:absolute;top:0;left:0;width:30px;height:1px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
-.panel-title{font-size:10px;letter-spacing:2px;color:var(--cyan);margin-bottom:13px}
-.panel+.panel{margin-top:12px}
-.schedule-list{color:#b9d9eb;font-size:11px;line-height:1.8;overflow-wrap:anywhere}
-.schedule-list p{margin:5px 0;border-bottom:1px solid rgba(70,160,220,.12);padding-bottom:5px}
-.muted{color:var(--muted);font-size:10px;line-height:1.7}
-.weather-icon{font-size:27px;color:var(--cyan);margin-bottom:7px}
-.weather-status{font-size:11px;color:#a8d5ed}
-.status-row{display:flex;justify-content:space-between;font-size:10px;padding:8px 0;border-bottom:1px solid rgba(70,160,220,.13);gap:5px}
-.status-value{color:var(--cyan)}
-.reactor-wrap{display:flex;justify-content:center;align-items:center;min-height:265px;position:relative}
-.reactor{position:relative;width:min(68vw,245px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 13px rgba(0,160,255,.25))}
-.ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(66,210,255,.65);box-shadow:0 0 12px rgba(40,180,255,.18),inset 0 0 12px rgba(40,180,255,.1)}
-.r2{inset:9%;border:2px dashed rgba(55,175,255,.65);animation:rotate 22s linear infinite}
-.r3{inset:19%;border:1px solid rgba(90,235,255,.85);border-left-color:transparent;border-right-color:transparent;animation:rotate 9s linear infinite reverse}
-.r4{inset:27%;border:3px solid rgba(35,150,255,.5);border-top-color:var(--cyan);animation:rotate 6s linear infinite}
-.r5{inset:36%;border:1px solid rgba(100,225,255,.7);box-shadow:0 0 18px rgba(40,180,255,.35)}
-.core{width:34%;height:34%;border-radius:50%;background:radial-gradient(circle,#d9ffff 0%,#5ceaff 13%,#087bd1 48%,#04172d 75%);box-shadow:0 0 20px #12baff,0 0 45px rgba(0,150,255,.55);animation:pulse 3s ease-in-out infinite}
-.reactor-label{position:absolute;bottom:-8px;text-align:center;font-size:9px;letter-spacing:3px;color:var(--cyan)}
-@keyframes rotate{to{transform:rotate(360deg)}}
-@keyframes pulse{0%,100%{transform:scale(.92);opacity:.85}50%{transform:scale(1.08);opacity:1}}
-.center-caption{text-align:center;font-size:9px;letter-spacing:3px;color:var(--muted);margin:5px 0 13px}
-.metric{margin:12px 0}
-.metric-label{display:flex;justify-content:space-between;color:#9bc8df;font-size:9px;margin-bottom:6px}
-.bar{height:3px;background:rgba(70,150,200,.18)}
-.bar span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#0877ca,var(--cyan));box-shadow:0 0 8px var(--blue)}
-.read-btn{width:100%;margin-top:10px;padding:11px 5px;color:var(--cyan);background:rgba(10,70,110,.35);border:1px solid rgba(70,190,255,.5);border-radius:3px;font-size:9px;letter-spacing:2px}
-.read-btn:active{background:rgba(30,130,190,.5)}
-.read-note{font-size:9px;color:var(--muted);line-height:1.6;margin:8px 0 0}
-.communication{margin-top:17px;border:1px solid rgba(67,190,255,.42);background:linear-gradient(130deg,rgba(5,30,53,.95),rgba(2,12,25,.95));padding:15px;border-radius:5px;box-shadow:0 0 25px rgba(0,130,255,.08)}
-.comm-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.comm-heading .panel-title{margin:0}
-.comm-state{font-size:8px;letter-spacing:1px;color:#ffc66d}
-.messages{min-height:75px;max-height:180px;overflow-y:auto;padding:9px;background:rgba(0,0,0,.2);border:1px solid rgba(65,160,220,.13);margin-bottom:12px}
-.message{font-size:11px;line-height:1.7;margin:6px 0;overflow-wrap:anywhere}
-.message.system{color:var(--cyan)}
-.message.user{color:#e4f7ff;text-align:right}
-.input-row{display:flex;gap:7px}
-#messageInput{min-width:0;flex:1;color:white;background:rgba(0,10,22,.8);border:1px solid rgba(70,180,240,.4);border-radius:3px;padding:12px 10px;outline:none;font-size:12px}
-#messageInput:focus{border-color:var(--cyan);box-shadow:0 0 8px rgba(60,200,255,.2)}
-.action-btn{color:var(--cyan);background:rgba(10,70,110,.35);border:1px solid rgba(70,190,255,.5);border-radius:3px;padding:0 13px;font-size:10px;letter-spacing:1px}
-.voice-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.voice-btn{border:1px solid rgba(70,190,255,.35);background:transparent;color:var(--cyan);padding:8px 12px;font-size:9px;border-radius:3px}
-.voice-note{color:var(--muted);font-size:8px}
-.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:15px}
-.nav button{color:#78a9c8;border:1px solid rgba(65,160,220,.22);background:rgba(5,20,37,.75);padding:11px 2px;font-size:8px;letter-spacing:1px;border-radius:3px}
-.nav button.active{color:var(--cyan);border-color:var(--cyan);box-shadow:inset 0 0 12px rgba(30,170,255,.12)}
-.page{display:none;margin-top:13px}
-.page.active{display:block}
-.page-content{color:#b9d9eb;font-size:12px;line-height:1.8}
-.footer{text-align:center;color:#477897;font-size:8px;letter-spacing:3px;padding:17px 0 4px}
-@media(max-width:650px){.dashboard{grid-template-columns:1fr 1fr}.reactor-column{grid-column:1/-1;grid-row:1}.left-column{grid-column:1}.right-column{grid-column:2}.reactor-wrap{min-height:245px}.reactor{width:min(62vw,225px)}}
-@media(max-width:370px){body{padding-left:9px;padding-right:9px}.panel{padding:10px}.brand{font-size:19px}.nav button{font-size:7px}}
+:root {
+  --bg:#030914;
+  --blue:#159dff;
+  --cyan:#5ceaff;
+  --line:rgba(65,190,255,.28);
+  --text:#d8f5ff;
+  --muted:#6d9bb8;
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body {
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  padding:max(15px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom));
+  background:radial-gradient(ellipse at 50% 38%,#092747 0%,transparent 42%),linear-gradient(145deg,#020711,#06172a 55%,#020711);
+  color:var(--text);
+  font-family:Arial,"Hiragino Kaku Gothic ProN",sans-serif;
+  overflow-x:hidden;
+}
+body::before {
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.16;
+  background-image:linear-gradient(rgba(65,180,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(65,180,255,.12) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+body::after {
+  content:""; position:fixed; inset:0; pointer-events:none;
+  background:repeating-linear-gradient(transparent 0px,transparent 3px,rgba(70,190,255,.025) 4px);
+}
+button,input { font:inherit; }
+button { cursor:pointer; }
+.app { position:relative; z-index:1; width:100%; max-width:1100px; margin:auto; }
+header {
+  display:flex; justify-content:space-between; align-items:center;
+  border-bottom:1px solid var(--line); padding:8px 2px 15px;
+}
+.brand {
+  font-size:23px; letter-spacing:4px; font-weight:300;
+  color:var(--cyan); text-shadow:0 0 15px rgba(50,200,255,.7);
+}
+.brand small {
+  display:block; margin-top:5px; font-size:8px;
+  letter-spacing:3px; color:var(--muted);
+}
+.online { font-size:9px; letter-spacing:2px; color:#62f5d0; }
+.online::before {
+  content:""; display:inline-block; width:7px; height:7px;
+  margin-right:7px; border-radius:50%; background:#62f5d0;
+  box-shadow:0 0 10px #62f5d0;
+}
+.top-info {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:13px 3px; color:var(--muted); font-size:10px; letter-spacing:1px;
+}
+#clock { font-size:23px; color:var(--cyan); letter-spacing:2px; }
+.dashboard {
+  display:grid; grid-template-columns:1fr 1.25fr 1fr;
+  gap:12px; align-items:start;
+}
+.panel {
+  background:linear-gradient(145deg,rgba(9,35,60,.85),rgba(3,14,29,.82));
+  border:1px solid var(--line); border-radius:5px; padding:13px;
+  box-shadow:inset 0 0 20px rgba(20,130,220,.045);
+  position:relative; overflow:hidden;
+}
+.panel::before {
+  content:""; position:absolute; top:0; left:0;
+  width:30px; height:1px; background:var(--cyan);
+  box-shadow:0 0 8px var(--cyan);
+}
+.panel-title { font-size:10px; letter-spacing:2px; color:var(--cyan); margin-bottom:13px; }
+.panel + .panel { margin-top:12px; }
+.schedule-list { color:#b9d9eb; font-size:11px; line-height:1.8; overflow-wrap:anywhere; }
+.schedule-list p { margin:5px 0; border-bottom:1px solid rgba(70,160,220,.12); padding-bottom:5px; }
+.muted { color:var(--muted); font-size:10px; line-height:1.7; }
+.weather-icon { font-size:27px; color:var(--cyan); margin-bottom:7px; }
+.weather-status { font-size:11px; color:#a8d5ed; }
+.status-row {
+  display:flex; justify-content:space-between; font-size:10px;
+  padding:8px 0; border-bottom:1px solid rgba(70,160,220,.13); gap:5px;
+}
+.status-value { color:var(--cyan); }
+.reactor-wrap { display:flex; justify-content:center; align-items:center; min-height:265px; position:relative; }
+.reactor {
+  position:relative; width:min(68vw,245px); aspect-ratio:1;
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  filter:drop-shadow(0 0 13px rgba(0,160,255,.25));
+}
+.ring {
+  position:absolute; inset:0; border-radius:50%;
+  border:1px solid rgba(66,210,255,.65);
+  box-shadow:0 0 12px rgba(40,180,255,.18),inset 0 0 12px rgba(40,180,255,.1);
+}
+.r2 { inset:9%; border:2px dashed rgba(55,175,255,.65); animation:rotate 22s linear infinite; }
+.r3 {
+  inset:19%; border:1px solid rgba(90,235,255,.85);
+  border-left-color:transparent; border-right-color:transparent;
+  animation:rotate 9s linear infinite reverse;
+}
+.r4 {
+  inset:27%; border:3px solid rgba(35,150,255,.5);
+  border-top-color:var(--cyan); animation:rotate 6s linear infinite;
+}
+.r5 { inset:36%; border:1px solid rgba(100,225,255,.7); box-shadow:0 0 18px rgba(40,180,255,.35); }
+.core {
+  width:34%; height:34%; border-radius:50%;
+  background:radial-gradient(circle,#d9ffff 0%,#5ceaff 13%,#087bd1 48%,#04172d 75%);
+  box-shadow:0 0 20px #12baff,0 0 45px rgba(0,150,255,.55);
+  animation:pulse 3s ease-in-out infinite;
+}
+.reactor-label {
+  position:absolute; bottom:-8px; text-align:center;
+  font-size:9px; letter-spacing:3px; color:var(--cyan);
+}
+@keyframes rotate { to { transform:rotate(360deg); } }
+@keyframes pulse {
+  0%,100% { transform:scale(.92); opacity:.85; }
+  50% { transform:scale(1.08); opacity:1; }
+}
+.center-caption { text-align:center; font-size:9px; letter-spacing:3px; color:var(--muted); margin:5px 0 13px; }
+.metric { margin:12px 0; }
+.metric-label { display:flex; justify-content:space-between; color:#9bc8df; font-size:9px; margin-bottom:6px; }
+.bar { height:3px; background:rgba(70,150,200,.18); }
+.bar span {
+  display:block; height:100%; width:100%;
+  background:linear-gradient(90deg,#0877ca,var(--cyan));
+  box-shadow:0 0 8px var(--blue);
+}
+
+/* SINGLE COMMUNICATION PANEL */
+.communication {
+  margin-top:17px; border:1px solid rgba(67,190,255,.42);
+  background:linear-gradient(130deg,rgba(5,30,53,.95),rgba(2,12,25,.95));
+  padding:15px; border-radius:5px;
+  box-shadow:0 0 25px rgba(0,130,255,.08);
+}
+.comm-heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.comm-heading .panel-title { margin:0; }
+.comm-state { font-size:8px; letter-spacing:1px; color:#ffc66d; }
+.messages {
+  min-height:75px; max-height:180px; overflow-y:auto; padding:9px;
+  background:rgba(0,0,0,.2); border:1px solid rgba(65,160,220,.13);
+  margin-bottom:12px;
+}
+.message { font-size:11px; line-height:1.7; margin:6px 0; overflow-wrap:anywhere; }
+.message.system { color:var(--cyan); }
+.message.user { color:#e4f7ff; text-align:right; }
+.input-row { display:flex; gap:7px; }
+#messageInput {
+  min-width:0; flex:1; color:white; background:rgba(0,10,22,.8);
+  border:1px solid rgba(70,180,240,.4); border-radius:3px;
+  padding:12px 10px; outline:none; font-size:12px;
+}
+#messageInput:focus { border-color:var(--cyan); box-shadow:0 0 8px rgba(60,200,255,.2); }
+.action-btn {
+  color:var(--cyan); background:rgba(10,70,110,.35);
+  border:1px solid rgba(70,190,255,.5); border-radius:3px;
+  padding:0 13px; font-size:10px; letter-spacing:1px;
+}
+.action-btn:active { background:rgba(30,130,190,.5); }
+.voice-row { display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
+.voice-btn {
+  border:1px solid rgba(70,190,255,.35); background:transparent;
+  color:var(--cyan); padding:8px 12px; font-size:9px; border-radius:3px;
+}
+.voice-note { color:var(--muted); font-size:8px; }
+.nav { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:15px; }
+.nav button {
+  color:#78a9c8; border:1px solid rgba(65,160,220,.22);
+  background:rgba(5,20,37,.75); padding:11px 2px;
+  font-size:8px; letter-spacing:1px; border-radius:3px;
+}
+.nav button.active {
+  color:var(--cyan); border-color:var(--cyan);
+  box-shadow:inset 0 0 12px rgba(30,170,255,.12);
+}
+.page { display:none; margin-top:13px; }
+.page.active { display:block; }
+.page-content { color:#b9d9eb; font-size:12px; line-height:1.8; }
+.footer { text-align:center; color:#477897; font-size:8px; letter-spacing:3px; padding:17px 0 4px; }
+
+@media(max-width:650px) {
+  .dashboard { grid-template-columns:1fr 1fr; }
+  .reactor-column { grid-column:1 / -1; grid-row:1; }
+  .left-column { grid-column:1; }
+  .right-column { grid-column:2; }
+  .reactor-wrap { min-height:245px; }
+  .reactor { width:min(62vw,225px); }
+}
+@media(max-width:370px) {
+  body { padding-left:9px; padding-right:9px; }
+  .panel { padding:10px; }
+  .brand { font-size:19px; }
+  .nav button { font-size:7px; }
+}
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <header>
-<div class="brand">J.A.R.V.I.S.<small>JUST A RATHER VERY INTELLIGENT SYSTEM</small></div>
-<div class="online">SYSTEM ONLINE</div>
+  <div class="brand">
+    J.A.R.V.I.S.
+    <small>JUST A RATHER VERY INTELLIGENT SYSTEM</small>
+  </div>
+  <div class="online">SYSTEM ONLINE</div>
 </header>
 
 <div class="top-info">
-<div><div id="clock">00:00:00</div><div id="date">LOADING DATE...</div></div>
-<div style="text-align:right"><div>PERSONAL INTERFACE</div><div style="margin-top:5px;color:var(--cyan)">VERSION 2.1</div></div>
+  <div>
+    <div id="clock">00:00:00</div>
+    <div id="date">LOADING DATE...</div>
+  </div>
+  <div style="text-align:right">
+    <div>PERSONAL INTERFACE</div>
+    <div style="margin-top:5px;color:var(--cyan)">VERSION 2.0</div>
+  </div>
 </div>
 
 <main>
+
 <section id="homePage" class="page active">
-<div class="dashboard">
-<div class="left-column">
-<div class="panel">
-<div class="panel-title">TODAY'S SCHEDULE</div>
-<div id="schedule-list" class="schedule-list"><p class="muted">予定データを待機中...</p></div>
-<button class="read-btn" id="readScheduleButton">READ SCHEDULE</button>
-<p class="read-note" id="readStatus">クリップボードから予定を読み込みます。</p>
-</div>
-<div class="panel">
-<div class="panel-title">WEATHER</div><div class="weather-icon">◈</div>
-<div class="weather-status">NOT CONNECTED</div>
-<p class="muted">天気情報はまだ接続されていません。</p>
-</div>
-</div>
+  <div class="dashboard">
 
-<div class="reactor-column">
-<div class="reactor-wrap"><div class="reactor">
-<div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div><div class="ring r5"></div><div class="core"></div>
-</div><div class="reactor-label">ARC INTERFACE</div></div>
-<div class="center-caption">NEURAL SYSTEM INTERFACE</div>
-</div>
+    <div class="left-column">
+      <div class="panel">
+        <div class="panel-title">TODAY'S SCHEDULE</div>
+        <div id="schedule-list" class="schedule-list">
+          <p class="muted">予定データを待機中...</p>
+        </div>
+      </div>
 
-<div class="right-column">
-<div class="panel">
-<div class="panel-title">SYSTEM STATUS</div>
-<div class="status-row"><span>INTERFACE</span><span class="status-value">ACTIVE</span></div>
-<div class="status-row"><span>CALENDAR</span><span class="status-value" id="calendarStatus">WAITING</span></div>
-<div class="status-row"><span>AI ENGINE</span><span style="color:#ffbf69">OFFLINE</span></div>
-<div class="status-row"><span>WEATHER</span><span class="status-value">OFFLINE</span></div>
-</div>
-<div class="panel">
-<div class="panel-title">SYSTEM INFORMATION</div>
-<div class="metric"><div class="metric-label"><span>INTERFACE</span><span>ACTIVE</span></div><div class="bar"><span></span></div></div>
-<div class="metric"><div class="metric-label"><span>LOCAL DATA</span><span>READY</span></div><div class="bar"><span></span></div></div>
-</div>
-</div>
-</div>
+      <div class="panel">
+        <div class="panel-title">WEATHER</div>
+        <div class="weather-icon">◈</div>
+        <div class="weather-status">NOT CONNECTED</div>
+        <p class="muted">天気情報はまだ接続されていません。</p>
+      </div>
+    </div>
 
-<div class="communication">
-<div class="comm-heading"><div class="panel-title">J.A.R.V.I.S. COMMUNICATION</div><div class="comm-state">LOCAL DEMO MODE</div></div>
-<div id="messages" class="messages" aria-live="polite"><div class="message system">J.A.R.V.I.S. : Interface initialized. AI engine is not connected.</div></div>
-<div class="input-row"><input id="messageInput" type="text" placeholder="メッセージを入力..." autocomplete="off"><button class="action-btn" id="sendButton">SEND</button></div>
-<div class="voice-row"><button class="voice-btn" id="voiceButton">MIC / VOICE</button><span class="voice-note">音声機能は未接続です</span></div>
-</div>
+    <div class="reactor-column">
+      <div class="reactor-wrap">
+        <div class="reactor">
+          <div class="ring"></div>
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+          <div class="ring r4"></div>
+          <div class="ring r5"></div>
+          <div class="core"></div>
+        </div>
+        <div class="reactor-label">ARC INTERFACE</div>
+      </div>
+      <div class="center-caption">NEURAL SYSTEM INTERFACE</div>
+    </div>
+
+    <div class="right-column">
+      <div class="panel">
+        <div class="panel-title">SYSTEM STATUS</div>
+        <div class="status-row"><span>INTERFACE</span><span class="status-value">ACTIVE</span></div>
+        <div class="status-row"><span>CALENDAR</span><span class="status-value" id="calendarStatus">WAITING</span></div>
+        <div class="status-row"><span>AI ENGINE</span><span style="color:#ffbf69">OFFLINE</span></div>
+        <div class="status-row"><span>WEATHER</span><span class="status-value">OFFLINE</span></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">SYSTEM INFORMATION</div>
+        <div class="metric">
+          <div class="metric-label"><span>INTERFACE</span><span>ACTIVE</span></div>
+          <div class="bar"><span></span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><span>LOCAL DATA</span><span>READY</span></div>
+          <div class="bar"><span></span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="communication">
+    <div class="comm-heading">
+      <div class="panel-title">J.A.R.V.I.S. COMMUNICATION</div>
+      <div class="comm-state">LOCAL DEMO MODE</div>
+    </div>
+
+    <div id="messages" class="messages" aria-live="polite">
+      <div class="message system">
+        J.A.R.V.I.S. : Interface initialized. AI engine is not connected.
+      </div>
+    </div>
+
+    <div class="input-row">
+      <input id="messageInput" type="text" placeholder="メッセージを入力..." autocomplete="off">
+      <button class="action-btn" id="sendButton">SEND</button>
+    </div>
+
+    <div class="voice-row">
+      <button class="voice-btn" id="voiceButton">MIC / VOICE</button>
+      <span class="voice-note">音声機能は未接続です</span>
+    </div>
+  </div>
 </section>
 
 <section id="calendarPage" class="page">
-<div class="panel"><div class="panel-title">CALENDAR DATABASE</div><div id="calendarDetail" class="page-content">カレンダー情報を待機しています。</div></div>
+  <div class="panel">
+    <div class="panel-title">CALENDAR DATABASE</div>
+    <div id="calendarDetail" class="page-content">カレンダー情報を待機しています。</div>
+  </div>
 </section>
+
 <section id="weatherPage" class="page">
-<div class="panel"><div class="panel-title">WEATHER MONITOR</div><div class="page-content">WEATHER CONNECTION : OFFLINE<br><span class="muted">現在、外部の天気サービスには接続していません。</span></div></div>
+  <div class="panel">
+    <div class="panel-title">WEATHER MONITOR</div>
+    <div class="page-content">
+      WEATHER CONNECTION : OFFLINE<br>
+      <span class="muted">現在、外部の天気サービスには接続していません。</span>
+    </div>
+  </div>
 </section>
+
 <section id="settingsPage" class="page">
-<div class="panel"><div class="panel-title">SYSTEM SETTINGS</div><div class="page-content">INTERFACE : ACTIVE<br>THEME : BLUE HUD<br>CALENDAR : LOCAL CLIPBOARD<br>AI ENGINE : NOT CONNECTED<br>EXTERNAL API : DISABLED<br><br>この画面はローカル表示で動作しています。</div></div>
+  <div class="panel">
+    <div class="panel-title">SYSTEM SETTINGS</div>
+    <div class="page-content">
+      INTERFACE : ACTIVE<br>
+      THEME : BLUE HUD<br>
+      CALENDAR : URL FRAGMENT<br>
+      AI ENGINE : NOT CONNECTED<br>
+      EXTERNAL API : DISABLED<br><br>
+      この画面はローカル表示で動作しています。
+    </div>
+  </div>
 </section>
 
 <nav class="nav">
-<button class="active" data-page="homePage">HOME</button>
-<button data-page="calendarPage">CALENDAR</button>
-<button data-page="weatherPage">WEATHER</button>
-<button data-page="settingsPage">SETTINGS</button>
+  <button class="active" data-page="homePage">HOME</button>
+  <button data-page="calendarPage">CALENDAR</button>
+  <button data-page="weatherPage">WEATHER</button>
+  <button data-page="settingsPage">SETTINGS</button>
 </nav>
+
 </main>
 <div class="footer">PERSONAL ASSISTANT SYSTEM</div>
 </div>
 
 <script>
-function updateClock(){
-const now=new Date();
-document.getElementById("clock").textContent=now.toLocaleTimeString("ja-JP",{hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit"});
-document.getElementById("date").textContent=now.toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"long"}).toUpperCase();
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("ja-JP", {
+      hour12:false, hour:"2-digit", minute:"2-digit", second:"2-digit"
+    });
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("ja-JP", {
+      year:"numeric", month:"long", day:"numeric", weekday:"long"
+    }).toUpperCase();
 }
 updateClock();
 setInterval(updateClock,1000);
 
-function displaySchedule(schedule){
-const list=document.getElementById("schedule-list");
-const detail=document.getElementById("calendarDetail");
-const status=document.getElementById("calendarStatus");
-list.textContent="";
-detail.textContent="";
-const lines=schedule.split(/\r?\n/).filter(line=>line.trim());
-if(lines.length===0){
-list.textContent="本日の予定はありません。";
-detail.textContent="本日の予定はありません。";
-}else{
-lines.forEach(line=>{
-const item=document.createElement("p");
-item.textContent=line;
-list.appendChild(item);
-const detailItem=document.createElement("p");
-detailItem.textContent=line;
-detail.appendChild(detailItem);
-});
-}
-status.textContent="RECEIVED";
-}
+function loadSchedule() {
+  const list = document.getElementById("schedule-list");
+  const detail = document.getElementById("calendarDetail");
+  const status = document.getElementById("calendarStatus");
+  const raw = location.hash.slice(1);
 
-function loadScheduleFromURL(){
-const raw=location.hash.slice(1);
-if(!raw)return;
-try{displaySchedule(decodeURIComponent(raw));}
-catch(error){
-document.getElementById("schedule-list").textContent="予定の読み込みに失敗しました。";
-document.getElementById("calendarStatus").textContent="ERROR";
-}
-}
-loadScheduleFromURL();
+  if (!raw) {
+    list.textContent = "本日の予定データはありません。";
+    detail.textContent = "予定データを受信していません。";
+    status.textContent = "WAITING";
+    return;
+  }
 
-document.getElementById("readScheduleButton").addEventListener("click",async()=>{
-const status=document.getElementById("readStatus");
-status.textContent="クリップボードを確認しています...";
-if(!navigator.clipboard||!navigator.clipboard.readText){
-status.textContent="この環境ではクリップボード読み込みに対応していません。Safariで開いてお試しください。";
-return;
-}
-try{
-const text=await navigator.clipboard.readText();
-if(!text.trim()){
-status.textContent="クリップボードに予定データがありません。先にJARVIS CALENDARを実行してください。";
-return;
-}
-displaySchedule(text);
-status.textContent="予定を読み込みました。";
-}catch(error){
-status.textContent="読み込みできませんでした。iPhoneの許可設定を確認するか、もう一度ボタンを押してください。";
-}
-});
+  try {
+    const schedule = decodeURIComponent(raw);
+    list.textContent = "";
+    detail.textContent = "";
+    const lines = schedule.split(/\r?\n/).filter(line => line.trim());
 
-const navButtons=document.querySelectorAll(".nav button");
-const pages=document.querySelectorAll(".page");
-navButtons.forEach(button=>{
-button.addEventListener("click",()=>{
-const target=button.dataset.page;
-pages.forEach(page=>page.classList.remove("active"));
-navButtons.forEach(item=>item.classList.remove("active"));
-document.getElementById(target).classList.add("active");
-button.classList.add("active");
-});
+    if (lines.length === 0) {
+      list.textContent = "本日の予定はありません。";
+      detail.textContent = "本日の予定はありません。";
+    } else {
+      lines.forEach(line => {
+        const item = document.createElement("p");
+        item.textContent = line;
+        list.appendChild(item);
+
+        const detailItem = document.createElement("p");
+        detailItem.textContent = line;
+        detail.appendChild(detailItem);
+      });
+    }
+    status.textContent = "RECEIVED";
+  } catch (error) {
+    list.textContent = "予定の読み込みに失敗しました。";
+    detail.textContent = "予定の読み込みに失敗しました。";
+    status.textContent = "ERROR";
+  }
+}
+loadSchedule();
+
+const navButtons = document.querySelectorAll(".nav button");
+const pages = document.querySelectorAll(".page");
+
+navButtons.forEach(button => {
+  button.addEventListener("click",() => {
+    const target = button.dataset.page;
+    pages.forEach(page => page.classList.remove("active"));
+    navButtons.forEach(item => item.classList.remove("active"));
+    document.getElementById(target).classList.add("active");
+    button.classList.add("active");
+  });
 });
 
-const input=document.getElementById("messageInput");
-const messages=document.getElementById("messages");
-function addMessage(text,type){
-const message=document.createElement("div");
-message.className="message "+type;
-message.textContent=text;
-messages.appendChild(message);
-messages.scrollTop=messages.scrollHeight;
+const input = document.getElementById("messageInput");
+const messages = document.getElementById("messages");
+
+function addMessage(text,type) {
+  const message = document.createElement("div");
+  message.className = "message " + type;
+  message.textContent = text;
+  messages.appendChild(message);
+  messages.scrollTop = messages.scrollHeight;
 }
-function sendMessage(){
-const text=input.value.trim();
-if(!text)return;
-addMessage("YOU : "+text,"user");
-input.value="";
-setTimeout(()=>{
-addMessage("J.A.R.V.I.S. : 現在AIエンジンは未接続です。メッセージはこの画面内のデモ表示です。","system");
-},350);
+
+function sendMessage() {
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage("YOU : " + text,"user");
+  input.value = "";
+
+  setTimeout(() => {
+    addMessage(
+      "J.A.R.V.I.S. : 現在AIエンジンは未接続です。メッセージはこの画面内のデモ表示です。",
+      "system"
+    );
+  },350);
 }
+
 document.getElementById("sendButton").addEventListener("click",sendMessage);
-input.addEventListener("keydown",event=>{if(event.key==="Enter")sendMessage();});
-document.getElementById("voiceButton").addEventListener("click",()=>{
-addMessage("J.A.R.V.I.S. : 音声機能はまだ接続されていません。","system");
+input.addEventListener("keydown",event => {
+  if (event.key === "Enter") sendMessage();
+});
+
+document.getElementById("voiceButton").addEventListener("click",() => {
+  addMessage("J.A.R.V.I.S. : 音声機能はまだ接続されていません。","system");
 });
 </script>
 </body>
