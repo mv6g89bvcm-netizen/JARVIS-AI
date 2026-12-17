@@ -306,7 +306,10 @@ header {
         <div class="status-row"><span>INTERFACE</span><span class="status-value">ACTIVE</span></div>
         <div class="status-row"><span>CALENDAR</span><span class="status-value" id="calendarStatus">WAITING</span></div>
         <div class="status-row"><span>AI ENGINE</span><span style="color:#ffbf69">OFFLINE</span></div>
-        <div class="status-row"><span>WEATHER</span><span class="status-value">OFFLINE</span></div>
+        <div class="status-row">
+  <span>WEATHER</span>
+  <span class="status-value" id="weatherSystemStatus">CONNECTING</span>
+</div>
       </div>
 
       <div class="panel">
@@ -536,7 +539,7 @@ async function loadWeather() {
   const icon = document.getElementById("weatherIcon");
   const details = document.getElementById("weatherDetails");
   const updated = document.getElementById("weatherUpdated");
-
+const systemStatus = document.getElementById("weatherSystemStatus");
   try {
     status.textContent = "CONNECTING...";
 
@@ -567,10 +570,11 @@ async function loadWeather() {
         hour: "2-digit",
         minute: "2-digit"
       });
-
+systemStatus.textContent = "ONLINE";
   } catch (error) {
     status.textContent = "CONNECTION ERROR";
     updated.textContent = "WEATHER DATA UNAVAILABLE";
+    systemStatus.textContent = "OFFLINE";
   }
 }
 
